@@ -1,0 +1,94 @@
+# PEP 621 project metadata
+[project]
+name = "finops-dashboard"
+version = "0.1.0"
+description = "Local FinOps dashboard for visualizing AWS Cost Explorer data across multiple accounts"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+authors = [{ name = "GenAI Team" }]
+
+dependencies = [
+    "boto3>=1.42.0",
+    "streamlit>=1.42.0",
+    "plotly>=6.0.0",
+    "pandas>=2.2.0",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+finops-sync = "finops_dashboard.sync.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.4",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.15.2",
+    "mypy>=1.19.1",
+    "pylint>=3.3.0",
+    "bandit[toml]>=1.9.4",
+    "pre-commit>=4.0.0",
+    "moto[ce]>=5.0.0",
+    "boto3-stubs[ce]>=1.35.0",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finops_dashboard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--verbose",
+    "--color=yes",
+    "--cov=src",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-fail-under=80",
+    "--cov-config=pyproject.toml",
+]
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+no_implicit_optional = true
+strict_optional = true
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    # Streamlit app and Plotly charts are UI-only — not unit-testable without a browser
+    "src/finops_dashboard/dashboard/app.py",
+    "src/finops_dashboard/dashboard/charts.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+]
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv", ".ruff_cache", ".mypy_cache", "scripts"]
+skips = ["B101", "B110"]
+severity_level = "medium"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]

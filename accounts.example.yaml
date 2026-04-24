@@ -1,0 +1,16 @@
+# Account configuration for the FinOps dashboard.
+# Copy this file to accounts.yaml and fill in your AWS profile names.
+# accounts.yaml is gitignored and must never be committed.
+#
+# name:    Display name shown in the dashboard (free text, no spaces required)
+# profile: AWS CLI profile name from ~/.aws/config, or "default" for the default profile
+
+accounts:
+  - name: my-dev
+    profile: default
+  - name: my-qa
+    profile: my-qa-profile
+  - name: my-uat
+    profile: my-uat-profile
+  - name: my-prod
+    profile: my-prod-profile

@@ -1,0 +1,29 @@
+# Local account configuration — contains profile names, never commit
+accounts.yaml
+
+# Local data — SQLite databases synced from AWS
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+# ignored since local only
+uv.lock
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+htmlcov/
+.coverage
+.testmondata
+
+# IDE
+.vscode/settings.json
+.idea/
