@@ -1,3 +1,2 @@
-# Corporate firewall uses a private CA; use the OS trust store for all TLS
-# connections.
+# Use the OS trust store for all TLS connections.
 native-tls = true
